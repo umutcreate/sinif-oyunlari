@@ -188,7 +188,7 @@
                             <select id="testLanguage">
                                 <option value="en">English</option><option value="tr">Türkçe</option><option value="mixed">İngilizce + Türkçe</option>
                             </select>
-                            <input id="testDuration" type="number" min="1" value="15" placeholder="Süre (dk)">
+                            <label>Önerilen süre (dk; otomatik süre sınırı uygulanmaz)<input id="testDuration" type="number" min="1" value="15" placeholder="Süre (dk)"></label>
                             <input id="testDescription" placeholder="Açıklama">
                         </div>
                         
@@ -250,6 +250,8 @@
                     <label style="display:block; font-weight:bold; margin:20px 0 5px;">JSON Metni Önizleme / Düzenleme</label>
                     <textarea id="jsonPreview" style="width:100%; min-height:250px; font-family:monospace; padding:15px; border-radius:12px; border:2px solid #e2e8f0;"></textarea>
                     <button class="secondary mt-3 w-full" onclick="importJsonText()">Metin Alanındaki Kodu İçe Aktar</button>
+                    <button class="primary mt-3 w-full" onclick="importAndSaveJson()">JSON'u İçe Aktar ve Testi Kaydet</button>
+                    <p>JSON metnini yapıştırıp doğrudan kaydedebilir veya önce içe aktararak soruları inceleyebilirsiniz. Kaydettikten sonra testi sınıflara atayın.</p>
                 </div>
             </div>
         </section>
