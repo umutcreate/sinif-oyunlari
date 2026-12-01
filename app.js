@@ -43,6 +43,7 @@ function speakText(text) {
 }
 
 function showPage(page) {
+    if (page !== 'game' && document.fullscreenElement === $('quiz')) document.exitFullscreen().catch(() => {});
     $('game')?.classList.toggle('hidden', page !== 'game'); $('teacher')?.classList.toggle('hidden', page !== 'teacher');
     $('gameNav')?.classList.toggle('active', page === 'game'); $('teacherNav')?.classList.toggle('active', page === 'teacher');
 }
@@ -626,7 +627,23 @@ async function nextQuestion() {
     } finally { loadingQuestion = false; }
 }
 
-function resetGameView() { $('quiz')?.classList.add('hidden'); $('gameSetup')?.classList.remove('hidden'); $('leaderboardCard')?.classList.remove('hidden'); gameToken++; }
+async function toggleQuizFullscreen() {
+    const quiz = $('quiz');
+    try {
+        if (document.fullscreenElement === quiz) await document.exitFullscreen();
+        else if (quiz?.requestFullscreen) await quiz.requestFullscreen();
+        else message('feedback', 'Bu tarayıcı tam ekran modunu desteklemiyor.');
+    } catch (error) { message('feedback', 'Tam ekran açılamadı. Tarayıcı ayarlarınızı kontrol edin.'); }
+}
+document.addEventListener('fullscreenchange', () => {
+    const button = $('fullscreenButton'); if (!button) return;
+    const active = document.fullscreenElement === $('quiz');
+    const label = active ? 'Tam ekrandan çık' : 'Tam ekran yap';
+    button.setAttribute('aria-label', label); button.title = label;
+    button.setAttribute('aria-pressed', String(active));
+    button.querySelector('.fullscreen-label').textContent = active ? 'Tam ekrandan çık' : 'Tam ekran';
+});
+function resetGameView() { if (document.fullscreenElement === $('quiz')) document.exitFullscreen().catch(() => {}); $('quiz')?.classList.add('hidden'); $('gameSetup')?.classList.remove('hidden'); $('leaderboardCard')?.classList.remove('hidden'); gameToken++; }
 
 // --- TEACHER: SESSIONS & LEADERBOARD ---
 function populateScoreSessionSelectors() {
