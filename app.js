@@ -17,6 +17,7 @@ const typeLabels = {
 
 const $ = id => document.getElementById(id);
 function message(id, text) { if ($(id)) $(id).textContent = text; }
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
 // --- SES VE EFEKT MOTORU ---
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -54,7 +55,7 @@ function fillSelect(id, items, placeholder) {
 
 // --- INIT & AUTH ---
 async function init() { await loadClasses(); await checkSession(); await loadLeaderboard(); renderNewQuestionFields(); }
-async function loadClasses() { const { data } = await db.rpc('get_class_list'); classes = data || []; fillSelect('gameClass', classes, 'Sınıf seç'); }
+async function loadClasses() { const { data, error } = await db.rpc('get_class_list'); classes = data || []; fillSelect('gameClass', classes, 'Sınıf seç'); if (error) message('gameSetupMessage', 'Sınıflar yüklenemedi: ' + error.message); }
 async function checkSession() { const { data } = await db.auth.getSession(); updateTeacherView(data.session?.user?.id === TEACHER_UID); }
 function updateTeacherView(on) {
     $('loginCard')?.classList.toggle('hidden', on); $('adminPanel')?.classList.toggle('hidden', !on);
@@ -73,7 +74,8 @@ async function loadAdminData() { await loadQuestions(); await loadTests(); popul
 
 // --- QUESTION BANK ---
 async function loadQuestions() {
-    const { data } = await db.from('questions').select('id,class_id,question_text,option_a,option_b,option_c,option_d,correct_answer,created_at').order('id', { ascending: false });
+    const { data, error } = await db.from('questions').select('id,class_id,question_text,option_a,option_b,option_c,option_d,correct_answer,created_at').order('id', { ascending: false });
+    if (error) { message('questionList', 'Sorular yüklenemedi: ' + error.message); return; }
     questionPool = data || []; message('questionPoolCount', `${questionPool.length} soru`); renderQuestionList(); renderQuestionPicker();
 }
 function renderQuestionList() {
@@ -81,7 +83,7 @@ function renderQuestionList() {
     if (!questionPool.length) { list.innerHTML = '<div style="color:var(--muted)">Henüz soru yok.</div>'; return; }
     questionPool.forEach(q => {
         const item = document.createElement('div'); item.style = 'padding:15px; border:2px solid #e2e8f0; border-radius:12px; background:white;';
-        item.innerHTML = `<p style="font-weight:800; margin:0 0 10px;">${q.question_text}</p><div style="font-size:14px; color:#64748b; margin-bottom:10px;">A: ${q.option_a} | B: ${q.option_b} | C: ${q.option_c} | D: ${q.option_d} <br><strong style="color:var(--green)">Doğru: ${q.correct_answer}</strong></div>`;
+        item.innerHTML = `<p style="font-weight:800; margin:0 0 10px;">${escapeHtml(q.question_text)}</p><div style="font-size:14px; color:#64748b; margin-bottom:10px;">A: ${escapeHtml(q.option_a)} | B: ${escapeHtml(q.option_b)} | C: ${escapeHtml(q.option_c)} | D: ${escapeHtml(q.option_d)} <br><strong style="color:var(--green)">Doğru: ${escapeHtml(q.correct_answer)}</strong></div>`;
         const actions = document.createElement('div'); actions.style.display = 'flex'; actions.style.gap = '10px';
         const eBtn = document.createElement('button'); eBtn.className = 'secondary'; eBtn.textContent = 'Düzenle'; eBtn.onclick = () => editQuestion(q);
         const dBtn = document.createElement('button'); dBtn.className = 'danger'; dBtn.textContent = 'Sil'; dBtn.onclick = () => deleteQuestion(q.id);
@@ -94,7 +96,7 @@ function renderQuestionPicker(selected = []) {
     questionPool.forEach(q => {
         const l = document.createElement('label'); l.style = 'display:flex; gap:10px; padding:10px; border-bottom:1px solid #e2e8f0; cursor:pointer; align-items:center;';
         const i = document.createElement('input'); i.type = 'checkbox'; i.name = 'testQuestion'; i.value = q.id; i.checked = selected.includes(Number(q.id));
-        const s = document.createElement('div'); s.innerHTML = `<strong>${q.question_text}</strong> <small style="display:block; color:#64748b;">Doğru: ${q.correct_answer}</small>`;
+        const s = document.createElement('div'); s.innerHTML = `<strong>${escapeHtml(q.question_text)}</strong> <small style="display:block; color:#64748b;">Doğru: ${escapeHtml(q.correct_answer)}</small>`;
         l.append(i, s); box.appendChild(l);
     });
 }
@@ -103,7 +105,7 @@ $('questionForm')?.addEventListener('submit', async e => {
     const r = { question_text: $('questionInput').value.trim(), option_a: $('optionA').value.trim(), option_b: $('optionB').value.trim(), option_c: $('optionC').value.trim(), option_d: $('optionD').value.trim(), correct_answer: $('correctAnswer').value };
     const result = id ? await db.from('questions').update(r).eq('id', Number(id)) : await db.from('questions').insert({...r, class_id: classes[0]?.class_id || null});
     if (result.error) { message('saveMessage', 'Hata: ' + result.error.message); return; }
-    message('saveMessage', 'Soru kaydedildi.'); resetQuestionForm(); await loadQuestions();
+    resetQuestionForm(); message('saveMessage', 'Soru kaydedildi.'); await loadQuestions();
 });
 function editQuestion(q) {
     if (!$('questionId')) return; $('questionId').value = q.id; $('questionInput').value = q.question_text;
@@ -114,7 +116,7 @@ function resetQuestionForm() { $('questionForm')?.reset(); if($('questionId')) $
 async function deleteQuestion(id) {
     if (tests.some(t => t.question_ids?.includes(Number(id)))) return alert('Bu soru bir testte kullanılıyor. Önce ilgili testten kaldır.');
     if (!confirm('Silmek istiyor musun?')) return;
-    await db.from('questions').delete().eq('id', id); await loadQuestions(); await loadTests();
+    const { error } = await db.from('questions').delete().eq('id', id); if (error) return alert('Soru silinemedi: ' + error.message); await loadQuestions(); await loadTests();
 }
 
 // --- TEACHER: TEST EDITOR (DRAFTS) ---
@@ -168,14 +170,17 @@ function addQuestionToDraft() {
     } else if (['multiple_choice', 'multiple_select'].includes(type)) {
         data.options = parseOptions(val('draftOptions')); if (data.options.length < 2) return alert('En az iki seçenek gir.');
         const raw = val('draftCorrect'); answer = type === 'multiple_select' ? raw.split(/[,|]/).map(x => x.trim().toUpperCase()).filter(Boolean) : raw.toUpperCase();
+        const ids = data.options.map(o => o.id), answers = Array.isArray(answer) ? answer : [answer];
+        if (data.options.some(o => !o.text) || new Set(ids).size !== ids.length || !answers.length || answers.some(a => !ids.includes(a)) || new Set(answers).size !== answers.length) return alert('Seçenekleri ve doğru cevapları kontrol edin.');
     } else if (type === 'true_false') { answer = val('draftCorrect') === 'true'; }
     else if (type === 'word_order') {
         data.words = val('draftWords').split(',').map(x => x.trim()).filter(Boolean); answer = val('draftCorrect');
+        if (!data.words.length || !answer) return alert('Kelimeleri ve doğru cümleyi girin.');
     } else if (type === 'matching') {
         data.pairs = val('draftPairs').split('\n').map(line => line.split('|').map(x => x.trim())).filter(a => a.length === 2).map(([left, right]) => ({ left, right }));
-        answer = data.pairs.map(p => ({ left: p.left, right: p.right })); if (data.pairs.length < 2) return alert('Eşleştirme eksik.');
+        answer = data.pairs.map(p => ({ left: p.left, right: p.right })); if (data.pairs.length < 2 || data.pairs.some(p => !p.left || !p.right) || new Set(data.pairs.map(p => p.left)).size !== data.pairs.length || new Set(data.pairs.map(p => p.right)).size !== data.pairs.length) return alert('Eşleştirmeler dolu ve benzersiz olmalı.');
     } else {
-        const raw = val('draftCorrect'); answer = raw.split('|').map(x => x.trim()).filter(Boolean);
+        const raw = val('draftCorrect'); answer = raw.split('|').map(x => x.trim()).filter(Boolean); if (!answer.length) return alert('En az bir doğru cevap girin.');
     }
     draftQuestions.push({ id: 'q_' + Date.now(), type, question: data.question, question_data: data, correct_answer: answer, explanation: val('draftExplanation'), points: Math.max(1, Number(val('draftPoints')) || 10) });
     renderDraftQuestions(); clearQuestionDraftForm(false);
@@ -186,7 +191,7 @@ function renderDraftQuestions() {
     if (!draftQuestions.length) { box.innerHTML = '<div style="color:var(--muted)">Henüz yeni soru eklenmedi.</div>'; return; }
     draftQuestions.forEach((q, i) => {
         const d = document.createElement('div'); d.style = 'padding:10px; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;';
-        d.innerHTML = `<div><strong>${i + 1}. ${q.question}</strong><br><small style="color:#64748b">${typeLabels[q.type]} · ${q.points} Puan</small></div>`;
+        d.innerHTML = `<div><strong>${i + 1}. ${escapeHtml(q.question)}</strong><br><small style="color:#64748b">${escapeHtml(typeLabels[q.type])} · ${q.points} Puan</small></div>`;
         const a = document.createElement('button'); a.className = 'danger'; a.textContent = 'Kaldır'; a.onclick = () => { draftQuestions.splice(i, 1); renderDraftQuestions(); }; d.appendChild(a); box.appendChild(d);
     });
 }
@@ -208,14 +213,15 @@ $('testForm')?.addEventListener('submit', async e => {
     if (result.error) return message('testSaveMessage', 'Test Tablosu Hatası: ' + result.error.message);
     if (!id) tid = Number(result.data.id);
     
-    await db.from('test_questions').delete().eq('test_id', tid);
+    // Replacing question rows must be atomic; the server function performs the
+    // delete and insert in one transaction and rolls back on any failure.
     
     const rows = [
         ...selected.map((qid, i) => ({ test_id: tid, question_id: qid, position: i + 1, question_type: 'multiple_choice', points: 10, question_data: {} })), 
         ...draftQuestions.map((q, i) => ({ test_id: tid, question_id: null, position: selected.length + i + 1, question_type: q.type, question_data: q.question_data, correct_answer: q.correct_answer, explanation: q.explanation, points: q.points }))
     ];
     
-    const { error: insertErr } = await db.from('test_questions').insert(rows);
+    const { error: insertErr } = await db.rpc('replace_test_questions', { p_test_id: tid, p_questions: rows });
     
     if (insertErr) {
         console.error("Supabase Insert Hatası:", insertErr);
@@ -224,14 +230,16 @@ $('testForm')?.addEventListener('submit', async e => {
     }
     
     $('testSaveMessage').style.color = 'var(--green-dark)';
-    message('testSaveMessage', `✅ “${name}” başarıyla kaydedildi.`); 
     resetTestForm(); 
+    message('testSaveMessage', `✅ “${name}” başarıyla kaydedildi.`);
     await loadTests();
+    populateScoreSessionSelectors();
 });
 
 function resetTestForm() { $('testForm')?.reset(); if($('testId')) $('testId').value = ''; if($('testDuration')) $('testDuration').value = '15'; message('testFormTitle', 'Yeni test oluştur'); draftQuestions = []; renderDraftQuestions(); renderQuestionPicker(); clearQuestionDraftForm(false); message('testSaveMessage', ''); }
 async function loadTests() {
-    const { data } = await db.from('tests').select('*').order('id', { ascending: false }); tests = [];
+    const { data, error } = await db.from('tests').select('*').order('id', { ascending: false });
+    if (error) { message('testList', 'Testler yüklenemedi: ' + error.message); return; } tests = [];
     for (const t of (data || [])) {
         const [{ data: qs }, { data: cts }] = await Promise.all([ db.from('test_questions').select('*').eq('test_id', t.id).order('position'), db.from('class_tests').select('class_id').eq('test_id', t.id) ]);
         tests.push({ ...t, questions: qs || [], question_ids: (qs || []).filter(x => x.question_id !== null).map(x => Number(x.question_id)), question_count: (qs || []).length, class_ids: (cts || []).map(x => Number(x.class_id)) });
@@ -243,7 +251,7 @@ function renderTestList() {
     if (!tests.length) { list.innerHTML = '<div style="color:var(--muted)">Henüz test yok.</div>'; return; }
     tests.forEach(t => {
         const d = document.createElement('div'); d.style = 'padding:15px; border:2px solid #e2e8f0; border-radius:12px; background:white;';
-        d.innerHTML = `<h3 style="margin:0 0 5px;">${t.name}</h3><p style="color:#64748b; font-size:14px; margin:0 0 15px;">${t.level} · ${t.topic || 'Genel'} · ${t.question_count} Soru</p>`;
+        d.innerHTML = `<h3 style="margin:0 0 5px;">${escapeHtml(t.name)}</h3><p style="color:#64748b; font-size:14px; margin:0 0 15px;">${escapeHtml(t.level)} · ${escapeHtml(t.topic || 'Genel')} · ${t.question_count} Soru</p>`;
         const checks = document.createElement('div'); checks.style = 'display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:15px; background:#f8fafc; padding:10px; border-radius:8px;';
         classes.forEach(c => {
             const l = document.createElement('label'); l.style = 'display:flex; gap:5px; cursor:pointer;';
@@ -259,8 +267,8 @@ function renderTestList() {
 }
 async function saveTestAssignments(id) {
     const selected = [...document.querySelectorAll(`input[name="assign-${id}"]:checked`)].map(x => Number(x.value));
-    await db.from('class_tests').delete().eq('test_id', id);
-    if (selected.length) await db.from('class_tests').insert(selected.map(class_id => ({ test_id: id, class_id })));
+    const { error } = await db.rpc('replace_test_assignments', { p_test_id: id, p_class_ids: selected });
+    if (error) return alert('Atamalar kaydedilemedi: ' + error.message);
     alert('Güncellendi.'); await loadTests(); await loadClassTests();
 }
 function editTest(t) {
@@ -270,7 +278,7 @@ function editTest(t) {
     draftQuestions = (t.questions || []).filter(q => q.question_id === null).map(q => ({ id: 'db_' + q.id, type: q.question_type, question: q.question_data?.question || '', question_data: q.question_data || {}, correct_answer: q.correct_answer, explanation: q.explanation || '', points: q.points || 10 }));
     renderDraftQuestions(); $('testEditorCard')?.scrollIntoView({ behavior: 'smooth' });
 }
-async function deleteTest(id) { if (!confirm('Silmek istiyor musun?')) return; await db.from('tests').delete().eq('id', id); await loadTests(); await loadClassTests(); }
+async function deleteTest(id) { if (!confirm('Silmek istiyor musun?')) return; const { error } = await db.from('tests').delete().eq('id', id); if (error) return alert('Test silinemedi: ' + error.message); await loadTests(); populateScoreSessionSelectors(); await loadClassTests(); }
 
 // --- JSON TOOLS ---
 function validateJson(obj) { 
@@ -284,6 +292,14 @@ function validateJson(obj) {
         if (q.type === 'word_order' && (!Array.isArray(q.words) || !q.words.length)) throw Error(`${i+1}. soruda kelime listesi (words) eksik.`);
         if (q.type === 'matching' && (!Array.isArray(q.pairs) || q.pairs.length < 2)) throw Error(`${i+1}. soruda en az 2 eşleştirme (pairs) olmalı.`);
         if (q.type === 'cloze_test' && !Array.isArray(q.correct_answer)) throw Error(`${i+1}. soruda cloze_test için doğru cevaplar dizi (array) formatında olmalı.`);
+        if (['multiple_choice', 'multiple_select'].includes(q.type)) {
+            const ids = q.options.map(o => o?.id), answers = Array.isArray(q.correct_answer) ? q.correct_answer : [q.correct_answer];
+            if (q.options.some(o => typeof o?.id !== 'string' || !o.id.trim() || typeof o.text !== 'string' || !o.text.trim()) || new Set(ids).size !== ids.length || !answers.length || answers.some(a => !ids.includes(a)) || new Set(answers).size !== answers.length || (q.type === 'multiple_choice' && Array.isArray(q.correct_answer)) || (q.type === 'multiple_select' && !Array.isArray(q.correct_answer))) throw Error(`${i+1}. soruda seçenekler veya doğru cevaplar geçersiz.`);
+        }
+        if (q.type === 'true_false' && typeof q.correct_answer !== 'boolean') throw Error(`${i+1}. sorunun doğru cevabı true veya false olmalı.`);
+        if (q.type === 'cloze_test' && ((q.question.match(/_{3,}/g) || []).length !== q.correct_answer.length || !q.correct_answer.length || q.correct_answer.some(a => typeof a !== 'string' || !a.trim()))) throw Error(`${i+1}. soruda boşluk ve cevap sayıları uyuşmuyor.`);
+        if (q.type === 'matching' && (q.pairs.some(p => !p?.left || !p?.right) || new Set(q.pairs.map(p => p.left)).size !== q.pairs.length || new Set(q.pairs.map(p => p.right)).size !== q.pairs.length)) throw Error(`${i+1}. soruda eşleştirmeler dolu ve benzersiz olmalı.`);
+        if (['short_answer', 'translation', 'error_correction', 'sentence_completion', 'fill_in_the_blanks', 'word_order'].includes(q.type) && !(typeof q.correct_answer === 'string' && q.correct_answer.trim()) && !(Array.isArray(q.correct_answer) && q.correct_answer.length && q.correct_answer.every(a => typeof a === 'string' && a.trim()))) throw Error(`${i+1}. soruda doğru cevap boş olamaz.`);
     });
     return t; 
 }
@@ -293,14 +309,18 @@ function downloadTest(t) { downloadBlob((t.name || 'test').replace(/[^a-z0-9-_]+
 function exportSelectedTest() { const targetId = $('exportTestSelect')?.value ? Number($('exportTestSelect').value) : Number($('testId')?.value); const t = tests.find(x => Number(x.id) === targetId); if (t) downloadTest(t); else message('jsonMessage', 'Test seçin.'); }
 function downloadJsonTemplate() { const sample = { schema_version: '1.0', test: { title: 'Örnek Test', questions: [{ id: 'q1', type: 'cloze_test', question: 'My name ___ John and I ___ 25 years old.', word_bank: ['is', 'are', 'am', 'was'], correct_answer: ['is', 'am'], points: 20 }] } }; if($('jsonPreview')) $('jsonPreview').value = JSON.stringify(sample, null, 2); downloadBlob('ornek-test.json', JSON.stringify(sample, null, 2)); }
 function importJsonFile() { const f = $('importFile')?.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { if($('jsonPreview')) $('jsonPreview').value = String(r.result || ''); importJsonText(); }; r.readAsText(f); }
-async function importJsonText() { try { const t = validateJson(JSON.parse($('jsonPreview')?.value || '{}')); if($('testId')) $('testId').value = ''; if($('testName')) $('testName').value = t.title; if($('testDescription')) $('testDescription').value = t.description || ''; if($('testLevel')) $('testLevel').value = t.level || 'A1'; if($('testTopic')) $('testTopic').value = t.topic || ''; if($('testDuration')) $('testDuration').value = t.duration_minutes || 15; draftQuestions = (t.questions||[]).map((q, i) => ({ id: 'import_' + i, type: q.type, question: q.question, question_data: Object.fromEntries(Object.entries(q).filter(([k]) => !['id', 'type', 'correct_answer', 'explanation', 'points'].includes(k))), correct_answer: q.correct_answer, explanation: q.explanation || '', points: Math.max(1, Number(q.points) || 10) })); document.querySelectorAll('input[name="testQuestion"]').forEach(i => i.checked = false); renderDraftQuestions(); document.querySelector('.admin-tab[data-tab="tests"]')?.click(); $('testEditorCard')?.scrollIntoView({ behavior: 'smooth' }); message('jsonMessage', '✅ Yüklendi. Lütfen "Testi Kaydet" butonuna basınız.'); } catch (e) { message('jsonMessage', 'HATA: ' + e.message); } }
+function importJsonText() { try { const t = validateJson(JSON.parse($('jsonPreview')?.value || '{}')); if($('testId')) $('testId').value = ''; if($('testName')) $('testName').value = t.title; if($('testDescription')) $('testDescription').value = t.description || ''; if($('testLevel')) $('testLevel').value = t.level || 'A1'; if($('testTopic')) $('testTopic').value = t.topic || ''; if($('testLanguage')) $('testLanguage').value = t.language || 'en'; if($('testDuration')) $('testDuration').value = t.duration_minutes || 15; draftQuestions = (t.questions||[]).map((q, i) => ({ id: 'import_' + i, type: q.type, question: q.question, question_data: Object.fromEntries(Object.entries(q).filter(([k]) => !['id', 'type', 'correct_answer', 'explanation', 'points'].includes(k))), correct_answer: q.correct_answer, explanation: q.explanation || '', points: Math.max(1, Number(q.points) || 10) })); document.querySelectorAll('input[name="testQuestion"]').forEach(i => i.checked = false); renderDraftQuestions(); document.querySelector('.admin-tab[data-tab="tests"]')?.click(); $('testEditorCard')?.scrollIntoView({ behavior: 'smooth' }); message('testSaveMessage', `JSON yüklendi: ${draftQuestions.length} soru. Kaydetmek için Testi Kaydet'e basın.`); return true; } catch (e) { message('jsonMessage', 'HATA: ' + e.message); return false; } }
+function importAndSaveJson() { if (importJsonText()) $('testForm')?.requestSubmit(); }
 
 // --- GAME FLOW (YENİ HATA YAKALAYICI VE YEDEK SİSTEM) ---
 $('gameClass')?.addEventListener('change', loadClassTests);
 async function loadClassTests() {
     const cid = Number($('gameClass').value), s = $('gameTest'); if (!s) return;
     s.innerHTML = '<option value="">Testler yükleniyor...</option>'; s.disabled = true;
-    if (!cid) return; const { data } = await db.rpc('get_class_tests', { selected_class_id: cid });
+    if (!cid) { s.innerHTML = '<option value="">Önce sınıf seçin</option>'; return; }
+    const { data, error } = await db.rpc('get_class_tests', { selected_class_id: cid });
+    if (Number($('gameClass').value) !== cid) return;
+    if (error) { s.innerHTML = '<option value="">Testler yüklenemedi</option>'; message('gameSetupMessage', 'Testler yüklenemedi: ' + error.message); return; }
     s.innerHTML = '<option value="">Test seç</option>';
     if (data?.length) { data.forEach(t => s.add(new Option(t.test_name, t.test_id))); s.disabled = false; message('gameSetupMessage', ''); } 
     else { s.innerHTML = '<option value="">Test atanmamış</option>'; message('gameSetupMessage', 'Bu sınıfa atanmış test yok.'); }
@@ -401,7 +421,7 @@ function showCurrentQuestion() {
                     const blankSpan = document.createElement('span'); blankSpan.className = 'cloze-blank'; blankSpan.dataset.idx = i;
                     blankSpan.onclick = () => {
                         if (answered || !chosenAnswers[i]) return;
-                        const btn = wordPoolContainer.querySelector(`button[data-word="${chosenAnswers[i]}"]`);
+                        const btn = [...wordPoolContainer.querySelectorAll('button')].find(b => b.disabled && b.dataset.word === chosenAnswers[i]);
                         if (btn) btn.disabled = false;
                         chosenAnswers[i] = null; blankSpan.textContent = ''; blankSpan.classList.remove('filled');
                     };
@@ -450,7 +470,7 @@ function showCurrentQuestion() {
         box.className = 'answers-grid'; const styles = [{c:'mcq-blue',s:'▲'}, {c:'mcq-pink',s:'◆'}, {c:'mcq-yellow',s:'●'}, {c:'mcq-green',s:'■'}];
         (data.options || []).forEach((o, i) => {
             const btn = document.createElement('button'); btn.className = `mcq-btn ${styles[i % 4].c}`;
-            btn.innerHTML = `<div class="shape">${styles[i % 4].s}</div> <span>${o.text}</span>`;
+            btn.innerHTML = `<div class="shape">${styles[i % 4].s}</div> <span>${escapeHtml(o.text)}</span>`;
             btn.onclick = () => submitAnswer(o.id, btn); box.appendChild(btn);
         });
     } 
@@ -458,7 +478,7 @@ function showCurrentQuestion() {
         box.className = 'answers-grid'; const styles = [{c:'mcq-blue',s:'▲'}, {c:'mcq-pink',s:'◆'}, {c:'mcq-yellow',s:'●'}, {c:'mcq-green',s:'■'}];
         (data.options || []).forEach((o, i) => {
             const btn = document.createElement('button'); btn.className = `mcq-btn ${styles[i % 4].c}`; btn.dataset.val = o.id;
-            btn.innerHTML = `<div class="shape">${styles[i % 4].s}</div> <span>${o.text}</span>`; btn.style.opacity = '0.7';
+            btn.innerHTML = `<div class="shape">${styles[i % 4].s}</div> <span>${escapeHtml(o.text)}</span>`; btn.style.opacity = '0.7';
             btn.onclick = () => { if (answered) return; btn.classList.toggle('selected'); }; box.appendChild(btn);
         });
         const submit = document.createElement('button'); submit.className = 'primary w-full mt-3'; submit.style.gridColumn = '1 / -1'; submit.textContent = 'Kontrol Et';
@@ -520,7 +540,7 @@ function showCurrentQuestion() {
             });
             matches.forEach((m, idx) => {
                 const item = document.createElement('div'); item.className = 'paired-item';
-                item.innerHTML = `<span><strong>${m.left}</strong> ➔ <strong>${m.right}</strong></span>`;
+                item.innerHTML = `<span><strong>${escapeHtml(m.left)}</strong> ➔ <strong>${escapeHtml(m.right)}</strong></span>`;
                 const del = document.createElement('button'); del.textContent = '✕';
                 del.onclick = () => { if(answered) return; matches.splice(idx, 1); leftItems.push(m.left); rightItems.push(m.right); renderMatching(); };
                 item.appendChild(del); pairedList.appendChild(item);
@@ -595,7 +615,7 @@ async function nextQuestion() {
     if (loadingQuestion) return; loadingQuestion = true;
     try {
         if (questionIndex + 1 >= currentTestQuestions.length) {
-            if (currentScoreAttemptId) { await db.rpc('finish_class_score_attempt', { p_attempt_id: currentScoreAttemptId }); currentScoreAttemptId = null; await loadLeaderboard(); }
+            if (currentScoreAttemptId) { const { error } = await db.rpc('finish_class_score_attempt', { p_attempt_id: currentScoreAttemptId }); if (error) { message('feedback', 'Sonuç kaydedilemedi. Tekrar deneyin: ' + error.message); return; } currentScoreAttemptId = null; await loadLeaderboard(); }
             playSound('finish');
             if (window.confetti) { confetti({ particleCount: 250, spread: 100, origin: { y: 0.5 }, zIndex: 9999 }); }
             message('questionText', 'Test tamamlandı!'); if($('answers')) $('answers').replaceChildren();
@@ -620,10 +640,15 @@ async function startScoreSession() {
     if (!cid || !tid) return message('teacherSessionStatus', 'Sınıf ve test seçin.');
     if($('startScoreSessionButton')) $('startScoreSessionButton').disabled = true; message('teacherSessionStatus', 'Başlatılıyor...');
     try {
-        const { data: sData } = await db.rpc('start_class_score_session', { p_class_id: cid, p_test_id: tid });
+        const { data: sData, error: sessionError } = await db.rpc('start_class_score_session', { p_class_id: cid, p_test_id: tid });
+        if (sessionError) return message('teacherSessionStatus', 'Oturum başlatılamadı: ' + sessionError.message);
         const session = Array.isArray(sData) ? sData[0] : sData;
-        const { data: aData } = await db.rpc('start_class_score_attempt_for_teacher', { p_session_id: session.session_id });
+        if (!session?.session_id) return message('teacherSessionStatus', 'Oturum bilgisi alınamadı.');
+        activeScoreSessionId = session.session_id; if ($('closeScoreSessionButton')) $('closeScoreSessionButton').disabled = false;
+        const { data: aData, error: attemptError } = await db.rpc('start_class_score_attempt_for_teacher', { p_session_id: session.session_id });
+        if (attemptError) return message('teacherSessionStatus', 'Deneme başlatılamadı; açık oturumu kapatabilirsiniz: ' + attemptError.message);
         const attempt = Array.isArray(aData) ? aData[0] : aData;
+        if (!attempt?.attempt_id) return message('teacherSessionStatus', 'Deneme bilgisi alınamadı; açık oturumu kapatabilirsiniz.');
         activeScoreSessionId = session.session_id; currentScoreAttemptId = attempt.attempt_id;
         if($('closeScoreSessionButton')) $('closeScoreSessionButton').disabled = false; $('teacherSessionMessage')?.classList.remove('hidden');
         message('teacherSessionMessage', 'Puanlı oturum aktif. Test tahtada açıldı.'); message('teacherSessionStatus', `Oturum: ${classes.find(c => c.class_id == cid)?.class_name} · ${tests.find(t => t.id == tid)?.name}`);
@@ -631,34 +656,35 @@ async function startScoreSession() {
     } finally { if($('startScoreSessionButton')) $('startScoreSessionButton').disabled = false; }
 }
 async function closeScoreSession() {
-    if (!activeScoreSessionId) return; await db.rpc('close_class_score_session', { p_session_id: activeScoreSessionId });
+    if (!activeScoreSessionId) return; const { error } = await db.rpc('close_class_score_session', { p_session_id: activeScoreSessionId }); if (error) return message('teacherSessionStatus', 'Oturum kapatılamadı: ' + error.message);
     activeScoreSessionId = null; if($('closeScoreSessionButton')) $('closeScoreSessionButton').disabled = true; $('teacherSessionMessage')?.classList.add('hidden');
     message('teacherSessionStatus', 'Oturum kapatıldı.'); await loadLeaderboard();
 }
 async function loadLeaderboard() {
-    const { data } = await db.rpc('get_class_leaderboard'); const boxes = [$('leaderboard'), $('teacherLeaderboard')].filter(Boolean); if (boxes.length === 0) return;
+    const { data, error } = await db.rpc('get_class_leaderboard'); const boxes = [$('leaderboard'), $('teacherLeaderboard')].filter(Boolean); if (boxes.length === 0) return;
+    if (error) { boxes.forEach(box => { box.textContent = 'Sıralama yüklenemedi: ' + error.message; }); return; }
     boxes.forEach(box => {
         box.replaceChildren(); if (!data || !data.length) { box.innerHTML = '<p style="text-align:center; color:#64748b">Henüz sıralama yok.</p>'; return; }
         const podium = document.createElement('div'); podium.className = 'podium-container'; const top3 = [data[1], data[0], data[2]];
         top3.forEach((row, i) => {
             if (!row) return; const realRank = i === 1 ? 1 : (i === 0 ? 2 : 3); const step = document.createElement('div'); step.className = `podium-step step-${realRank}`;
-            step.innerHTML = `${realRank === 1 ? '<div class="crown">👑</div>' : ''}<div class="podium-name"><div>${row.class_name}</div><div class="podium-score">${row.total_points} Puan</div></div>${realRank}`; podium.appendChild(step);
+            step.innerHTML = `${realRank === 1 ? '<div class="crown">👑</div>' : ''}<div class="podium-name"><div>${escapeHtml(row.class_name)}</div><div class="podium-score">${row.total_points} Puan</div></div>${realRank}`; podium.appendChild(step);
         }); box.appendChild(podium);
         if (data.length > 3) {
             const list = document.createElement('div'); list.className = 'lb-list';
             data.slice(3).forEach((row, idx) => {
-                const tr = document.createElement('div'); tr.className = 'lb-row'; tr.innerHTML = `<div><span class="lb-rank">${idx + 4}</span> ${row.class_name}</div><div style="color:var(--blue)">${row.completed_attempts} Test</div><div>${row.total_points} Puan</div>`; list.appendChild(tr);
+                const tr = document.createElement('div'); tr.className = 'lb-row'; tr.innerHTML = `<div><span class="lb-rank">${idx + 4}</span> ${escapeHtml(row.class_name)}</div><div style="color:var(--blue)">${row.completed_attempts} Test</div><div>${row.total_points} Puan</div>`; list.appendChild(tr);
             }); box.appendChild(list);
         }
     });
 }
 async function loadSessionHistory() {
     const box = $('sessionHistory'); if (!box) return; box.replaceChildren(); const filter = $('historyFilter')?.value || 'all';
-    const { data } = await db.rpc('get_class_score_session_history'); const rows = (data || []).filter(r => filter === 'all' || (filter === 'active' ? r.is_active : !r.is_active));
+    const { data, error } = await db.rpc('get_class_score_session_history'); if (error) { box.textContent = 'Oturum geçmişi yüklenemedi: ' + error.message; return; } const rows = (data || []).filter(r => filter === 'all' || (filter === 'active' ? r.is_active : !r.is_active));
     if (!rows.length) { box.innerHTML = '<div style="color:var(--muted)">Kayıt bulunamadı.</div>'; return; }
     rows.forEach(r => {
         const d = document.createElement('div'); d.style = 'padding:15px; border:2px solid #e2e8f0; border-radius:12px; display:flex; justify-content:space-between; align-items:center; background:white;';
-        d.innerHTML = `<div><strong style="font-size:18px;">${r.class_name} · ${r.test_name}</strong><br><small style="color:#64748b">${formatHistoryDate(r.created_at)} | Tamamlanan: ${r.completed_attempts}</small><br><span style="background:${r.is_active ? '#dcfce7' : '#e2e8f0'}; color:${r.is_active ? '#166534' : '#475569'}; padding:4px 8px; border-radius:8px; font-size:12px; font-weight:bold; display:inline-block; margin-top:8px;">${r.is_active ? 'Aktif' : 'Kapatıldı'}</span></div><div style="text-align:right;"><div style="font-size:24px; font-weight:900; color:var(--navy);">${r.total_points}</div><small style="color:#64748b">Kazanılan Puan</small></div>`; box.appendChild(d);
+        d.innerHTML = `<div><strong style="font-size:18px;">${escapeHtml(r.class_name)} · ${escapeHtml(r.test_name)}</strong><br><small style="color:#64748b">${formatHistoryDate(r.created_at)} | Tamamlanan: ${r.completed_attempts}</small><br><span style="background:${r.is_active ? '#dcfce7' : '#e2e8f0'}; color:${r.is_active ? '#166534' : '#475569'}; padding:4px 8px; border-radius:8px; font-size:12px; font-weight:bold; display:inline-block; margin-top:8px;">${r.is_active ? 'Aktif' : 'Kapatıldı'}</span></div><div style="text-align:right;"><div style="font-size:24px; font-weight:900; color:var(--navy);">${r.total_points}</div><small style="color:#64748b">Kazanılan Puan</small></div>`; box.appendChild(d);
     });
 }
 function formatHistoryDate(value) { if (!value) return '—'; const d = new Date(value); return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' }); }
