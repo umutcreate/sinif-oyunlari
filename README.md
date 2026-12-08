@@ -1,5 +1,37 @@
 # Sınıf Oyunları
 
+### Drop & Score — camı kır, sek, puanı topla
+
+Takım ayarlarında topa tıklayarak sekiz özgün stilden biri seçilir. Stil yalnızca
+görünümdür; çarpışma boyutu ve fizik bütün takımlarda aynıdır. Doğru cevap +10
+bilgi puanı ve atış hakkı verir. Tahtanın üstündeki 1–10 düğmelerinden atış
+noktası seçilir, ardından “Topu bırak” kullanılır. Her sağlam cam ilk temasta
+kırılıp topu yukarı sektirir; camı kırmak puan yazmaz. Topun son düştüğü bölme
+bir kez +10/+20/+30 bonus verir. Bonusların yeri her atışta karışır ve atıştan
+önce görünür. Camlar her atışta yenilenir. Duraklatma hem süreyi hem fiziği
+dondurur. Oyun tahtası, canlı takım puanları ve seçilen top aynı ekranda görünür.
+
+Yayına yüklerken `drop-physics.js`, `drop-art.js`, `drop-v2.css`, güncel `drop.js`
+ve `index.html` dahil yayın klasörünün tamamını birlikte güncelleyin.
+
+### Yayın güncellemesi ve boş ekran
+
+`index.html` ile birlikte **bu klasörün tamamını** aynı güncellemede yükleyin.
+Yalnızca HTML veya dashboard dosyalarını güncellemek oyun motorlarıyla sürüm
+uyuşmazlığına yol açar. Yerel CSS/JS bağlantıları önbelleği yenilemek için sürüm
+parametresi taşır. Güncellemeden sonra Ctrl + F5 ile yenileyin.
+Oyun motoru eksik/eskiyse veya hazırlama sırasında hata oluşursa oyun seçim
+ekranı açık kalır ve hata gösterilir. Kitap ve hazır içeriklerle oynanan altı
+takım oyunu için Supabase/SQL kurulumu gerekmez; veritabanı sınıf atamaları ve
+puanlı sınav oturumlarında kullanılır.
+
+Akıllı Tahta ekranı üç adımla hazırlanır: **İçerik seç → Oyun seç → Takımları hazırla**.
+İlk adımda kitap sayfası, hazır test/JSON veya sınıfa atanmış test seçilir.
+Kitap ve hazır testler altı takım oyununda kullanılabilir; Drop & Score yalnızca
+çoktan seçmeli testlerde açılır. Sınıfa atanmış testler mevcut sınav ekranında
+başlatılır. Ünite listesi, öğretmen analizi ve liderlik tablosu ihtiyaç olduğunda
+açılır. JSON indirme düğmesi kitap sayfalarının öğretmen analizi içindedir.
+
 ## Ders kitabından sayfa seçerek oyun
 
 ### Oyun geliştirmeleri

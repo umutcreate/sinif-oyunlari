@@ -29,7 +29,7 @@ function home(){stopTimer();ui.leave();state=null;root.replaceChildren();
  file.onchange=async()=>{try{const obj=JSON.parse(await file.files[0].text());pack=validateJson(obj);status.textContent='Hazır: '+pack.title+' · '+pack.questions.length+' soru';}catch(e){pack=null;status.textContent='Dosya yüklenemedi: '+e.message;}};
  const retainedPack=pack;
  select.onchange=()=>{pack=select.value==='selected-pack'?retainedPack:null;status.textContent=pack?'Yüklenen içerik: '+pack.title:'Hazır test seçildi.';};
- const surprise=el('input');surprise.type='checkbox';surprise.checked=true;const surpriseLabel=el('label',undefined,'arc-check');surpriseLabel.append(surprise,el('span','Kutularda sürpriz puanlar'));
+ const surprise=el('input');surprise.type='checkbox';surprise.checked=true;const surpriseLabel=el('label',undefined,'arc-check');surpriseLabel.hidden=selection!=='boxes';surpriseLabel.append(surprise,el('span','Kutularda sürpriz puanlar'));
  const start=button('Oyunu başlat',async()=>{if(loading)return;const teams=names.value.split(',').map(n=>n.trim()).filter(Boolean);if(teams.length<2||teams.length>6){status.textContent='2–6 takım adı girin.';return;}loading=true;start.disabled=true;try{let chosen=pack;if(!chosen){const filename=packs[Number(select.value)];const embedded=window.arcadeBuiltins?.[filename];if(embedded)chosen=validateJson(embedded);else{const response=await fetch(filename);if(!response.ok)throw Error('Test yüklenemedi; JSON dosyasını seçerek deneyin.');chosen=validateJson(await response.json());}}if(!chosen.questions.length)throw Error('En az bir soru gerekli.');launch(chosen,teams,surprise.checked);}catch(e){status.textContent=e.message;}finally{loading=false;start.disabled=false;}},'arc-btn arc-primary');
  const help=el('details',undefined,'game-rules');help.append(el('summary','Nasıl oynanır?'),el('p',rules[selection]));setup.append(label,teamLabel,fileLabel,surpriseLabel,help,status,start);root.append(setup);
 }
@@ -70,5 +70,13 @@ function currentQuestionText(){return state.questions[state.active].question;}
 function answerText(){const q=state.questions[state.active];return q.type==='multiple_choice'?(q.options.find(o=>o.id===q.correct_answer)?.text||q.correct_answer):formatAnswer(q.correct_answer);}
 function finish(winner){stopTimer();const ordered=[...state.teams].sort((a,b)=>b.score-a.score);const winners=winner===undefined?ordered.filter(t=>t.score===ordered[0].score):[state.teams[winner]];const end=el('div',undefined,'arc-finish');end.append(el('span','🏆','arc-trophy'),el('h2',winners.length>1?'Berabere!':winners[0].name+' kazandı!'),el('p',winners.map(t=>t.name).join(' & ')+' · '+winners[0].score+' puan'),button('Yeni oyun',home,'arc-btn arc-primary'));root.append(end);ui.summary(state.history);}
 window.addEventListener('curriculum:arcade',event=>{pack=event.detail;home();});
+window.addEventListener('dashboard:arcade',event=>{selection=event.detail.mode;pack=event.detail.pack;home();});
 home();
+window.classroomEngines=window.classroomEngines||{};
+window.classroomEngines.arcade={version:1,prepare(test,mode){
+ if(!modes.some(m=>m[0]===mode))throw Error('Geçersiz oyun seçimi.');
+ const validated=validateJson({test});
+ selection=mode;pack=validated;home();
+ if(!root.querySelector('.arc-setup'))throw Error('Oyun ayarları hazırlanamadı.');
+}};
 })();

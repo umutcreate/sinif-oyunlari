@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>İngilizce Turnuvası</title>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="games.css">
-    <link rel="stylesheet" href="drop.css">
-    <link rel="stylesheet" href="curriculum.css">
-    <link rel="stylesheet" href="game-ui.css">
+    <link rel="stylesheet" href="style.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="games.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="drop.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="curriculum.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="game-ui.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="dashboard.css?v=20261208-drop-3">
+    <link rel="stylesheet" href="drop-v2.css?v=20261208-drop-3">
     
     <!-- Supabase ve Konfeti Kütüphaneleri -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,6 +40,7 @@
     <main>
         <!-- OYUN (AKILLI TAHTA) BÖLÜMÜ -->
         <section id="game">
+            <div id="dashboardRoot"></div>
             <div id="curriculumRoot"></div>
             <div id="arcadeRoot"></div>
             <div id="dropRoot"></div>
@@ -57,13 +60,14 @@
                 <p id="gameSetupMessage" class="small mt-3" style="color:var(--muted)"></p>
             </div>
 
-            <div id="leaderboardCard" class="card">
+            <details id="leaderboardCard" class="card">
+                <summary>Sınıf liderlik tablosunu göster</summary>
                 <div class="section-heading">
                     <h2 class="title-with-icon">🏅 Sınıf Liderlik Tablosu</h2>
                     <button class="secondary btn-sm" onclick="loadLeaderboard()">↻ Yenile</button>
                 </div>
                 <div id="leaderboard"></div>
-            </div>
+            </details>
 
             <!-- EĞLENCELİ TEST EKRANI -->
             <div id="quiz" class="card hidden">
@@ -274,13 +278,16 @@
     </main>
 
     <!-- Hataları Önlemek İçin Script Sayfanın En Altında Çalıştırılır -->
-    <script src="app.js"></script>
-    <script src="curriculum-data.js"></script>
-    <script src="curriculum.js"></script>
-    <script src="arcade-packs.js"></script>
-    <script src="game-ui.js"></script>
-    <script src="games.js"></script>
-    <script src="drop-packs.js"></script>
-    <script src="drop.js"></script>
+    <script src="app.js?v=20261208-drop-3"></script>
+    <script src="curriculum-data.js?v=20261208-drop-3"></script>
+    <script src="curriculum.js?v=20261208-drop-3"></script>
+    <script src="arcade-packs.js?v=20261208-drop-3"></script>
+    <script src="game-ui.js?v=20261208-drop-3"></script>
+    <script src="games.js?v=20261208-drop-3"></script>
+    <script src="drop-packs.js?v=20261208-drop-3"></script>
+    <script src="drop-physics.js?v=20261208-drop-3"></script>
+    <script src="drop-art.js?v=20261208-drop-3"></script>
+    <script src="drop.js?v=20261208-drop-3"></script>
+    <script src="dashboard.js?v=20261208-drop-3"></script>
 </body>
 </html>
