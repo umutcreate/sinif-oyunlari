@@ -22,6 +22,7 @@ function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c =>
 // --- SES VE EFEKT MOTORU ---
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playSound(type) {
+    if (window.gameSoundMuted) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
     osc.connect(gain); gain.connect(audioCtx.destination);

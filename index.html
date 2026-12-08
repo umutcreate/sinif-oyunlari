@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="games.css">
     <link rel="stylesheet" href="drop.css">
+    <link rel="stylesheet" href="curriculum.css">
+    <link rel="stylesheet" href="game-ui.css">
     
     <!-- Supabase ve Konfeti Kütüphaneleri -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -36,6 +38,7 @@
     <main>
         <!-- OYUN (AKILLI TAHTA) BÖLÜMÜ -->
         <section id="game">
+            <div id="curriculumRoot"></div>
             <div id="arcadeRoot"></div>
             <div id="dropRoot"></div>
             <div id="gameSetup" class="card">
@@ -272,6 +275,10 @@
 
     <!-- Hataları Önlemek İçin Script Sayfanın En Altında Çalıştırılır -->
     <script src="app.js"></script>
+    <script src="curriculum-data.js"></script>
+    <script src="curriculum.js"></script>
+    <script src="arcade-packs.js"></script>
+    <script src="game-ui.js"></script>
     <script src="games.js"></script>
     <script src="drop-packs.js"></script>
     <script src="drop.js"></script>
