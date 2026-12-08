@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "9. Sınıf A2 — Personal Life",
+    "description": "Görünüş ve kişilik",
+    "level": "A2",
+    "topic": "Personal Life",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Eda always tells the truth. Which word describes her?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Honest"
+          },
+          {
+            "id": "B",
+            "text": "Lazy"
+          },
+          {
+            "id": "C",
+            "text": "Rude"
+          },
+          {
+            "id": "D",
+            "text": "Shy"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "Bora likes meeting new people and talking to them. He is very ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Friendly"
+          },
+          {
+            "id": "B",
+            "text": "Quiet"
+          },
+          {
+            "id": "C",
+            "text": "Lazy"
+          },
+          {
+            "id": "D",
+            "text": "Rude"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "Seda has hair that is not straight. It forms small circles. Her hair is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Curly"
+          },
+          {
+            "id": "B",
+            "text": "Tall"
+          },
+          {
+            "id": "C",
+            "text": "Short-sleeved"
+          },
+          {
+            "id": "D",
+            "text": "Young"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "A friend asks, “What does your sister look like?” Which answer describes her appearance?",
+        "options": [
+          {
+            "id": "A",
+            "text": "She is tall with dark hair."
+          },
+          {
+            "id": "B",
+            "text": "She is very helpful."
+          },
+          {
+            "id": "C",
+            "text": "She likes reading."
+          },
+          {
+            "id": "D",
+            "text": "She is from Ankara."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "A friend asks, “What is your brother like?” Which answer describes his personality?",
+        "options": [
+          {
+            "id": "A",
+            "text": "He is kind and patient."
+          },
+          {
+            "id": "B",
+            "text": "He has brown eyes."
+          },
+          {
+            "id": "C",
+            "text": "He is tall."
+          },
+          {
+            "id": "D",
+            "text": "He has short hair."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "Deniz shares his lunch with a classmate who has no food. Deniz is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Generous"
+          },
+          {
+            "id": "B",
+            "text": "Selfish"
+          },
+          {
+            "id": "C",
+            "text": "Rude"
+          },
+          {
+            "id": "D",
+            "text": "Lazy"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "Can waits calmly when his friend needs more time. Can is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Patient"
+          },
+          {
+            "id": "B",
+            "text": "Impatient"
+          },
+          {
+            "id": "C",
+            "text": "Rude"
+          },
+          {
+            "id": "D",
+            "text": "Selfish"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q8",
+        "type": "multiple_choice",
+        "question": "Ayşe does not like speaking in front of new people. She feels nervous. She is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Shy"
+          },
+          {
+            "id": "B",
+            "text": "Outgoing"
+          },
+          {
+            "id": "C",
+            "text": "Rude"
+          },
+          {
+            "id": "D",
+            "text": "Lazy"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "multiple_choice",
+        "question": "My sister has blue eyes. Choose the correct question.",
+        "options": [
+          {
+            "id": "A",
+            "text": "What colour are her eyes?"
+          },
+          {
+            "id": "B",
+            "text": "How old is she?"
+          },
+          {
+            "id": "C",
+            "text": "Where does she live?"
+          },
+          {
+            "id": "D",
+            "text": "What does she study?"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "question": "Mina always says “please” and “thank you”. She is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Polite"
+          },
+          {
+            "id": "B",
+            "text": "Rude"
+          },
+          {
+            "id": "C",
+            "text": "Lazy"
+          },
+          {
+            "id": "D",
+            "text": "Selfish"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q11",
+        "type": "multiple_choice",
+        "question": "My brother ___ short brown hair.",
+        "options": [
+          {
+            "id": "A",
+            "text": "has"
+          },
+          {
+            "id": "B",
+            "text": "have"
+          },
+          {
+            "id": "C",
+            "text": "are"
+          },
+          {
+            "id": "D",
+            "text": "do"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q12",
+        "type": "multiple_choice",
+        "question": "Efe helps his classmates when they have a problem. He is ___.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Helpful"
+          },
+          {
+            "id": "B",
+            "text": "Selfish"
+          },
+          {
+            "id": "C",
+            "text": "Lazy"
+          },
+          {
+            "id": "D",
+            "text": "Rude"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      }
+    ]
+  }
+}

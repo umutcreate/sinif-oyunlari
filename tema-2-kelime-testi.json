@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "10. Sınıf Theme 2 — Kelime Testi",
+    "description": "Theme 2 Classroom Life & Learning: bağlamlı 10 soru.",
+    "level": "B1",
+    "topic": "Classroom Life & Learning",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "During a group project, the students share as many ideas as possible before choosing the best one. What are they doing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Brainstorming"
+          },
+          {
+            "id": "B",
+            "text": "Uploading a file"
+          },
+          {
+            "id": "C",
+            "text": "Logging out"
+          },
+          {
+            "id": "D",
+            "text": "Printing a worksheet"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Brainstorming means sharing ideas about a topic.",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "Mina writes the main topic in the centre of a page. Then she draws lines to connect it to smaller ideas. What is she making?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A password"
+          },
+          {
+            "id": "B",
+            "text": "A mind map"
+          },
+          {
+            "id": "C",
+            "text": "A video"
+          },
+          {
+            "id": "D",
+            "text": "A keyboard"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "A mind map shows connections between a main idea and smaller ideas.",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "Eren wants his teacher to see his project video in the class folder. What should he do with the video?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Delete it"
+          },
+          {
+            "id": "B",
+            "text": "Switch it off"
+          },
+          {
+            "id": "C",
+            "text": "Upload it"
+          },
+          {
+            "id": "D",
+            "text": "Log out of it"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation": "Upload means to put a file in an online location.",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "After a project, Zeynep thinks about what she did well and what she needs to improve. Which activity is she doing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A role-play"
+          },
+          {
+            "id": "B",
+            "text": "Self-assessment"
+          },
+          {
+            "id": "C",
+            "text": "A video recording"
+          },
+          {
+            "id": "D",
+            "text": "A repetition exercise"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Self-assessment means checking your own work and progress.",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "The teacher asks students to act as different people and have a short conversation. Which activity is this?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Role-play"
+          },
+          {
+            "id": "B",
+            "text": "Note-taking"
+          },
+          {
+            "id": "C",
+            "text": "Mind mapping"
+          },
+          {
+            "id": "D",
+            "text": "Self-assessment"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "In a role-play, students act and practise a situation.",
+        "points": 10
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The lesson is over. Before leaving the classroom, students end their online sessions. What do they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Log out"
+          },
+          {
+            "id": "B",
+            "text": "Log in"
+          },
+          {
+            "id": "C",
+            "text": "Upload"
+          },
+          {
+            "id": "D",
+            "text": "Brainstorm"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Log out means to end an online session.",
+        "points": 10,
+        "id": "q6"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "Ali listens to his teacher and writes down the important points in his notebook. What is he doing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Note-taking"
+          },
+          {
+            "id": "B",
+            "text": "Role-play"
+          },
+          {
+            "id": "C",
+            "text": "Self-assessment"
+          },
+          {
+            "id": "D",
+            "text": "Mind mapping"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Note-taking means writing down important information.",
+        "points": 10,
+        "id": "q7"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The teacher asks the class to say the same new words several times to remember them. Which learning activity is this?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Repetition"
+          },
+          {
+            "id": "B",
+            "text": "Uploading"
+          },
+          {
+            "id": "C",
+            "text": "Deleting"
+          },
+          {
+            "id": "D",
+            "text": "Brainstorming"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Repetition means doing or saying something again.",
+        "points": 10,
+        "id": "q8"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "Seda wants to type her homework on the computer. Which device does she use to enter the words?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Keyboard"
+          },
+          {
+            "id": "B",
+            "text": "Microphone"
+          },
+          {
+            "id": "C",
+            "text": "Screen"
+          },
+          {
+            "id": "D",
+            "text": "Printer"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "A keyboard is used for typing.",
+        "points": 10,
+        "id": "q9"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The teacher asks students to read a long text and express its main ideas briefly. What should they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Summarise it"
+          },
+          {
+            "id": "B",
+            "text": "Upload it"
+          },
+          {
+            "id": "C",
+            "text": "Switch it off"
+          },
+          {
+            "id": "D",
+            "text": "Log in to it"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "To summarise is to give the main ideas briefly.",
+        "points": 10,
+        "id": "q10"
+      }
+    ]
+  }
+}

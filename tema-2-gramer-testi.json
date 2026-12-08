@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "10. Sınıf Theme 2 — Gramer Testi",
+    "description": "Theme 2 Classroom Life & Learning: bağlamlı 10 soru.",
+    "level": "B1",
+    "topic": "Classroom Life & Learning",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Teacher: Your password is private. You ______ share it with other students.",
+        "options": [
+          {
+            "id": "A",
+            "text": "should"
+          },
+          {
+            "id": "B",
+            "text": "mustn't"
+          },
+          {
+            "id": "C",
+            "text": "can"
+          },
+          {
+            "id": "D",
+            "text": "might"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Mustn't expresses a prohibition.",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "Ayşe: I forget new words quickly. Can you give me some advice?\nBen: You ______ make colourful notes and use repetition.",
+        "options": [
+          {
+            "id": "A",
+            "text": "should"
+          },
+          {
+            "id": "B",
+            "text": "mustn't"
+          },
+          {
+            "id": "C",
+            "text": "will to"
+          },
+          {
+            "id": "D",
+            "text": "ought"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Should is used to give advice.",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "The students decided yesterday to create a digital poster. They ______ start it tomorrow.",
+        "options": [
+          {
+            "id": "A",
+            "text": "are going to"
+          },
+          {
+            "id": "B",
+            "text": "should to"
+          },
+          {
+            "id": "C",
+            "text": "might to"
+          },
+          {
+            "id": "D",
+            "text": "will to"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Be going to is used for a plan decided before speaking.",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "Deniz: I can't open the file.\nEce: Don't worry. I ______ help you.",
+        "options": [
+          {
+            "id": "A",
+            "text": "will"
+          },
+          {
+            "id": "B",
+            "text": "ought"
+          },
+          {
+            "id": "C",
+            "text": "have"
+          },
+          {
+            "id": "D",
+            "text": "am"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Will can express an offer made at the moment of speaking.",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "Teacher: Where is your tablet, Ada?\nAda: This tablet is ______. My name is on it.",
+        "options": [
+          {
+            "id": "A",
+            "text": "my"
+          },
+          {
+            "id": "B",
+            "text": "mine"
+          },
+          {
+            "id": "C",
+            "text": "myself"
+          },
+          {
+            "id": "D",
+            "text": "me"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Mine means my tablet; it is a possessive pronoun.",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "The teacher says: 'You should organise your notes.' Which sentence gives the same advice?",
+        "options": [
+          {
+            "id": "A",
+            "text": "You ought to organise your notes."
+          },
+          {
+            "id": "B",
+            "text": "You mustn't organise your notes."
+          },
+          {
+            "id": "C",
+            "text": "You might organise your notes yesterday."
+          },
+          {
+            "id": "D",
+            "text": "You ought organising your notes."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Ought to can give advice, like should.",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "Mary made the mind map alone. Which sentence describes this correctly?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Mary made the mind map by himself."
+          },
+          {
+            "id": "B",
+            "text": "Mary made the mind map by herself."
+          },
+          {
+            "id": "C",
+            "text": "Mary made the mind map by themselves."
+          },
+          {
+            "id": "D",
+            "text": "Mary made the mind map by myself."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Herself refers back to Mary.",
+        "points": 10
+      },
+      {
+        "type": "multiple_choice",
+        "question": "Teacher: You have a deadline. You ______ submit your project by Friday.",
+        "options": [
+          {
+            "id": "A",
+            "text": "have to"
+          },
+          {
+            "id": "B",
+            "text": "might to"
+          },
+          {
+            "id": "C",
+            "text": "should to"
+          },
+          {
+            "id": "D",
+            "text": "are"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Have to expresses an obligation.",
+        "points": 10,
+        "id": "q8"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The Internet connection is not stable. The video ______ stop during the lesson.",
+        "options": [
+          {
+            "id": "A",
+            "text": "might"
+          },
+          {
+            "id": "B",
+            "text": "ought to"
+          },
+          {
+            "id": "C",
+            "text": "mustn’t to"
+          },
+          {
+            "id": "D",
+            "text": "should to"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Might expresses possibility.",
+        "points": 10,
+        "id": "q9"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The file is in the class folder, ______?",
+        "options": [
+          {
+            "id": "A",
+            "text": "isn’t it"
+          },
+          {
+            "id": "B",
+            "text": "is it"
+          },
+          {
+            "id": "C",
+            "text": "doesn’t it"
+          },
+          {
+            "id": "D",
+            "text": "won’t it"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "A positive sentence with is takes the negative tag isn’t it.",
+        "points": 10,
+        "id": "q10"
+      }
+    ]
+  }
+}

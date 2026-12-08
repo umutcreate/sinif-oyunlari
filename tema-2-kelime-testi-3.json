@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "10. Sınıf Theme 2 — Kelime Testi 3",
+    "description": "Theme 2 kelimeleriyle bağlamlı 10 soru.",
+    "level": "B1",
+    "topic": "Classroom Life & Learning",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Aylin wants to record her voice for the class video. Which device does she need?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Microphone"
+          },
+          {
+            "id": "B",
+            "text": "Keyboard"
+          },
+          {
+            "id": "C",
+            "text": "Mouse"
+          },
+          {
+            "id": "D",
+            "text": "Printer"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "A microphone records sound.",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "The laptop stops working because it has no power left. What needs to be charged?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The folder"
+          },
+          {
+            "id": "B",
+            "text": "The homepage"
+          },
+          {
+            "id": "C",
+            "text": "The password"
+          },
+          {
+            "id": "D",
+            "text": "The battery"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "A battery stores power for a device.",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "Kerem presses a mouse button to open a file. What action does he perform?",
+        "options": [
+          {
+            "id": "A",
+            "text": "He switches off the file."
+          },
+          {
+            "id": "B",
+            "text": "He summarises the file."
+          },
+          {
+            "id": "C",
+            "text": "He clicks on the file."
+          },
+          {
+            "id": "D",
+            "text": "He logs out of the file."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation": "Click on means to press a mouse button over an item.",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "Mert wants to save a worksheet from the class website onto his computer. What should he do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Log out of it"
+          },
+          {
+            "id": "B",
+            "text": "Download it"
+          },
+          {
+            "id": "C",
+            "text": "Upload it"
+          },
+          {
+            "id": "D",
+            "text": "Switch it off"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Download means to receive a file from an online location.",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "A learner remembers information by listening to classmates and discussing ideas aloud. Which description fits best?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Auditory learner"
+          },
+          {
+            "id": "B",
+            "text": "Visual learner"
+          },
+          {
+            "id": "C",
+            "text": "Keyboard"
+          },
+          {
+            "id": "D",
+            "text": "Homepage"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Auditory refers to listening and hearing.",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "A learner uses diagrams, colourful notes and pictures to organise information. Which description fits best?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Auditory learner"
+          },
+          {
+            "id": "B",
+            "text": "Microphone"
+          },
+          {
+            "id": "C",
+            "text": "Password"
+          },
+          {
+            "id": "D",
+            "text": "Visual learner"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "Visual refers to seeing.",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "A learner likes moving, touching objects and building projects while learning. Which description fits best?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Digital folder"
+          },
+          {
+            "id": "B",
+            "text": "Internet connection"
+          },
+          {
+            "id": "C",
+            "text": "Kinaesthetic learner"
+          },
+          {
+            "id": "D",
+            "text": "Auditory learner"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation": "Kinaesthetic activities involve movement and hands-on work.",
+        "points": 10
+      },
+      {
+        "id": "q8",
+        "type": "multiple_choice",
+        "question": "After the presentation, the teacher tells students what they did well and how they can improve. What is the teacher giving?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A battery"
+          },
+          {
+            "id": "B",
+            "text": "Feedback"
+          },
+          {
+            "id": "C",
+            "text": "A password"
+          },
+          {
+            "id": "D",
+            "text": "A keyboard"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Feedback gives information about performance and improvement.",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "multiple_choice",
+        "question": "The teacher says the homework must be submitted by Friday. What is Friday?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The deadline"
+          },
+          {
+            "id": "B",
+            "text": "The homepage"
+          },
+          {
+            "id": "C",
+            "text": "The microphone"
+          },
+          {
+            "id": "D",
+            "text": "The mind map"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "A deadline is the latest time by which work must be submitted.",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "question": "The students write an introduction, a main body and a conclusion before recording their video. What are they preparing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A battery"
+          },
+          {
+            "id": "B",
+            "text": "A keyboard"
+          },
+          {
+            "id": "C",
+            "text": "A connection"
+          },
+          {
+            "id": "D",
+            "text": "A script"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "A script is the text prepared for a video or performance.",
+        "points": 10
+      }
+    ]
+  }
+}

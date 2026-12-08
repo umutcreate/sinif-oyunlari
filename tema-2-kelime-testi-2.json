@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "10. Sınıf Theme 2 — Kelime Testi 2",
+    "description": "Theme 2 kelimeleriyle bağlamlı 10 soru.",
+    "level": "B1",
+    "topic": "Classroom Life & Learning",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Students enter their usernames and passwords to open the classroom website. What do they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Log in"
+          },
+          {
+            "id": "B",
+            "text": "Log out"
+          },
+          {
+            "id": "C",
+            "text": "Switch off"
+          },
+          {
+            "id": "D",
+            "text": "Delete"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Log in means to enter a system or account.",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "The lesson has finished. The teacher asks students to turn their computers off. What should they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Log in to their computers"
+          },
+          {
+            "id": "B",
+            "text": "Upload their computers"
+          },
+          {
+            "id": "C",
+            "text": "Summarise their computers"
+          },
+          {
+            "id": "D",
+            "text": "Switch off their computers"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "Switch off means to turn a device off.",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "The teacher wants to see the class website first. Which page should she open?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The battery"
+          },
+          {
+            "id": "B",
+            "text": "The microphone"
+          },
+          {
+            "id": "C",
+            "text": "The homepage"
+          },
+          {
+            "id": "D",
+            "text": "The keyboard"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation": "A homepage is the main page of a website.",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "Ece wants to put the files for her project together on her computer. Where can she keep them?",
+        "options": [
+          {
+            "id": "A",
+            "text": "On a battery"
+          },
+          {
+            "id": "B",
+            "text": "In a folder"
+          },
+          {
+            "id": "C",
+            "text": "On a keyboard"
+          },
+          {
+            "id": "D",
+            "text": "In a microphone"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "A folder can contain files.",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "The student wants to remove an old file from the computer. Which action should she choose?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Delete"
+          },
+          {
+            "id": "B",
+            "text": "Upload"
+          },
+          {
+            "id": "C",
+            "text": "Visualise"
+          },
+          {
+            "id": "D",
+            "text": "Log in"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Delete means to remove a file.",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "After a discussion, students look carefully at the ideas and think about their different parts. What do they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Switch off the ideas"
+          },
+          {
+            "id": "B",
+            "text": "Download the ideas"
+          },
+          {
+            "id": "C",
+            "text": "Log out of the ideas"
+          },
+          {
+            "id": "D",
+            "text": "Analyse the ideas"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "Analyse means to examine something carefully.",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "The teacher asks students to explain what a new word means. What should they do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Switch off the word"
+          },
+          {
+            "id": "B",
+            "text": "Log out of the word"
+          },
+          {
+            "id": "C",
+            "text": "Define the word"
+          },
+          {
+            "id": "D",
+            "text": "Upload the word"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation": "Define means to explain the meaning of a word.",
+        "points": 10
+      },
+      {
+        "id": "q8",
+        "type": "multiple_choice",
+        "question": "Students use pictures and diagrams to form a clear image of an idea in their minds. What are they trying to do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Switch off the idea"
+          },
+          {
+            "id": "B",
+            "text": "Visualise the idea"
+          },
+          {
+            "id": "C",
+            "text": "Delete the idea"
+          },
+          {
+            "id": "D",
+            "text": "Log in to the idea"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "Visualise means to form an image of something in your mind.",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "multiple_choice",
+        "question": "The group has discussed all its ideas. Now it wants to finish with a final idea. What should the group do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Conclude the discussion"
+          },
+          {
+            "id": "B",
+            "text": "Log in to the discussion"
+          },
+          {
+            "id": "C",
+            "text": "Download the discussion"
+          },
+          {
+            "id": "D",
+            "text": "Switch off the discussion"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Conclude means to bring something to an end.",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "question": "A student uses a small portable device with a touchscreen to complete a classroom task. What is it?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A keyboard"
+          },
+          {
+            "id": "B",
+            "text": "A printer"
+          },
+          {
+            "id": "C",
+            "text": "A microphone"
+          },
+          {
+            "id": "D",
+            "text": "A tablet"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation": "A tablet is a portable device with a touchscreen.",
+        "points": 10
+      }
+    ]
+  }
+}

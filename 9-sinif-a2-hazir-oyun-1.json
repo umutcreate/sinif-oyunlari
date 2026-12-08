@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "9. Sınıf A2 — School Life",
+    "description": "Ülkeler, diller ve okul yaşamı",
+    "level": "A2",
+    "topic": "School Life",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Emma is from France. What is her nationality?",
+        "options": [
+          {
+            "id": "A",
+            "text": "French"
+          },
+          {
+            "id": "B",
+            "text": "France"
+          },
+          {
+            "id": "C",
+            "text": "English"
+          },
+          {
+            "id": "D",
+            "text": "Turkish"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "Ken lives in Japan. Which language does he speak?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Japanese"
+          },
+          {
+            "id": "B",
+            "text": "Turkish"
+          },
+          {
+            "id": "C",
+            "text": "Spanish"
+          },
+          {
+            "id": "D",
+            "text": "French"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "A student asks where you study. Which answer is appropriate?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I study at a high school."
+          },
+          {
+            "id": "B",
+            "text": "I am fifteen years old."
+          },
+          {
+            "id": "C",
+            "text": "My name is Ali."
+          },
+          {
+            "id": "D",
+            "text": "I am from Türkiye."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "You meet a new classmate for the first time. What do you say?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Nice to meet you."
+          },
+          {
+            "id": "B",
+            "text": "Get well soon."
+          },
+          {
+            "id": "C",
+            "text": "Happy birthday!"
+          },
+          {
+            "id": "D",
+            "text": "Enjoy your meal."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "Maya asks your age. How do you answer?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I am fifteen."
+          },
+          {
+            "id": "B",
+            "text": "I am Turkish."
+          },
+          {
+            "id": "C",
+            "text": "I am at school."
+          },
+          {
+            "id": "D",
+            "text": "I am Maya."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "Your friend asks about the capital of Türkiye. What do you say?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Ankara"
+          },
+          {
+            "id": "B",
+            "text": "İstanbul"
+          },
+          {
+            "id": "C",
+            "text": "İzmir"
+          },
+          {
+            "id": "D",
+            "text": "Antalya"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "There are many books here. Students come to read quietly. Where are they?",
+        "options": [
+          {
+            "id": "A",
+            "text": "In the library"
+          },
+          {
+            "id": "B",
+            "text": "In the gym"
+          },
+          {
+            "id": "C",
+            "text": "In the canteen"
+          },
+          {
+            "id": "D",
+            "text": "In the playground"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q8",
+        "type": "multiple_choice",
+        "question": "A visitor asks about your country. Which answer gives this information?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I am from Türkiye."
+          },
+          {
+            "id": "B",
+            "text": "I am fine, thanks."
+          },
+          {
+            "id": "C",
+            "text": "I am in Class 9B."
+          },
+          {
+            "id": "D",
+            "text": "I am fifteen."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "multiple_choice",
+        "question": "A new student says, “Hello! My name is Sara.” What is a suitable reply?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Hi, Sara! I am Ece."
+          },
+          {
+            "id": "B",
+            "text": "Good night, Sara."
+          },
+          {
+            "id": "C",
+            "text": "You are welcome."
+          },
+          {
+            "id": "D",
+            "text": "Get well soon."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "question": "Two students are buying lunch at school. Where are they most likely to be?",
+        "options": [
+          {
+            "id": "A",
+            "text": "In the canteen"
+          },
+          {
+            "id": "B",
+            "text": "In the library"
+          },
+          {
+            "id": "C",
+            "text": "In the science lab"
+          },
+          {
+            "id": "D",
+            "text": "In the music room"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q11",
+        "type": "multiple_choice",
+        "question": "Tom asks, “Are you a new student?” Choose the correct answer.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Yes, I am."
+          },
+          {
+            "id": "B",
+            "text": "Yes, I do."
+          },
+          {
+            "id": "C",
+            "text": "Yes, I can."
+          },
+          {
+            "id": "D",
+            "text": "Yes, I have."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q12",
+        "type": "multiple_choice",
+        "question": "Students want to play basketball indoors. Which school place should they use?",
+        "options": [
+          {
+            "id": "A",
+            "text": "The gym"
+          },
+          {
+            "id": "B",
+            "text": "The library"
+          },
+          {
+            "id": "C",
+            "text": "The canteen"
+          },
+          {
+            "id": "D",
+            "text": "The computer room"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      }
+    ]
+  }
+}

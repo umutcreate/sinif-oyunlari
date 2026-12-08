@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "9. Sınıf A2 — Classroom Life",
+    "description": "Rutinler, arkadaşlık ve çalışma alışkanlıkları",
+    "level": "A2",
+    "topic": "Classroom Life",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "type": "multiple_choice",
+        "question": "Every morning, Elif eats before going to school. What does she have?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Breakfast"
+          },
+          {
+            "id": "B",
+            "text": "Homework"
+          },
+          {
+            "id": "C",
+            "text": "A lesson"
+          },
+          {
+            "id": "D",
+            "text": "An exam"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q2",
+        "type": "multiple_choice",
+        "question": "Mert writes the important points while the teacher speaks. What is he doing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Taking notes"
+          },
+          {
+            "id": "B",
+            "text": "Having lunch"
+          },
+          {
+            "id": "C",
+            "text": "Playing football"
+          },
+          {
+            "id": "D",
+            "text": "Going home"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q3",
+        "type": "multiple_choice",
+        "question": "Zeynep studies English every day. Choose the correct sentence.",
+        "options": [
+          {
+            "id": "A",
+            "text": "She studies every day."
+          },
+          {
+            "id": "B",
+            "text": "She study every day."
+          },
+          {
+            "id": "C",
+            "text": "She studying every day."
+          },
+          {
+            "id": "D",
+            "text": "She are study every day."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q4",
+        "type": "multiple_choice",
+        "question": "You do not understand a word. What can you ask your teacher?",
+        "options": [
+          {
+            "id": "A",
+            "text": "What does this word mean?"
+          },
+          {
+            "id": "B",
+            "text": "Where is your house?"
+          },
+          {
+            "id": "C",
+            "text": "How old are you?"
+          },
+          {
+            "id": "D",
+            "text": "What is your favourite food?"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q5",
+        "type": "multiple_choice",
+        "question": "Ali is kind. His friend cannot do the homework. What does Ali do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "He helps his friend."
+          },
+          {
+            "id": "B",
+            "text": "He laughs at his friend."
+          },
+          {
+            "id": "C",
+            "text": "He hides the book."
+          },
+          {
+            "id": "D",
+            "text": "He leaves without speaking."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q6",
+        "type": "multiple_choice",
+        "question": "Ece has school at eight. She gets up at seven. What does “gets up” mean here?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Leaves her bed"
+          },
+          {
+            "id": "B",
+            "text": "Goes to bed"
+          },
+          {
+            "id": "C",
+            "text": "Has dinner"
+          },
+          {
+            "id": "D",
+            "text": "Finishes school"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q7",
+        "type": "multiple_choice",
+        "question": "Your friend is speaking during a lesson. What is a polite request?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Please listen to the teacher."
+          },
+          {
+            "id": "B",
+            "text": "Please leave your homework at home."
+          },
+          {
+            "id": "C",
+            "text": "Please close your eyes and sleep."
+          },
+          {
+            "id": "D",
+            "text": "Please run in the classroom."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q8",
+        "type": "multiple_choice",
+        "question": "You study at home after school. Which activity is a study habit?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Reviewing your notes"
+          },
+          {
+            "id": "B",
+            "text": "Buying bread"
+          },
+          {
+            "id": "C",
+            "text": "Watching a football match"
+          },
+          {
+            "id": "D",
+            "text": "Making lunch"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "multiple_choice",
+        "question": "“Do you walk to school?” Choose the correct short answer.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Yes, I do."
+          },
+          {
+            "id": "B",
+            "text": "Yes, I am."
+          },
+          {
+            "id": "C",
+            "text": "Yes, I have."
+          },
+          {
+            "id": "D",
+            "text": "Yes, I can."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "question": "Eren never arrives after the lesson starts. Which description fits him?",
+        "options": [
+          {
+            "id": "A",
+            "text": "He is always on time."
+          },
+          {
+            "id": "B",
+            "text": "He is always late."
+          },
+          {
+            "id": "C",
+            "text": "He never comes to school."
+          },
+          {
+            "id": "D",
+            "text": "He always misses lessons."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q11",
+        "type": "multiple_choice",
+        "question": "Selin says, “I do my homework before dinner every day.” What does she describe?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A daily routine"
+          },
+          {
+            "id": "B",
+            "text": "A past holiday"
+          },
+          {
+            "id": "C",
+            "text": "A future plan"
+          },
+          {
+            "id": "D",
+            "text": "A place in town"
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      },
+      {
+        "id": "q12",
+        "type": "multiple_choice",
+        "question": "Your classmate lends you a pencil. What do you say?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Thank you."
+          },
+          {
+            "id": "B",
+            "text": "Get well soon."
+          },
+          {
+            "id": "C",
+            "text": "Happy birthday!"
+          },
+          {
+            "id": "D",
+            "text": "Good night."
+          }
+        ],
+        "correct_answer": "A",
+        "points": 10
+      }
+    ]
+  }
+}

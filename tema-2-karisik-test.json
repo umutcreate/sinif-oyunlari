@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "test": {
+    "title": "10. Sınıf Theme 2 — Karışık Test",
+    "description": "Theme 2 Classroom Life & Learning: bağlamlı 10 soru.",
+    "level": "B1",
+    "topic": "Classroom Life & Learning",
+    "language": "en",
+    "duration_minutes": 20,
+    "questions": [
+      {
+        "type": "multiple_choice",
+        "question": "During a project, Can draws a circle for the main idea and connects smaller ideas to it. What is he making?",
+        "options": [
+          {
+            "id": "A",
+            "text": "A mind map"
+          },
+          {
+            "id": "B",
+            "text": "A password"
+          },
+          {
+            "id": "C",
+            "text": "A video"
+          },
+          {
+            "id": "D",
+            "text": "A keyboard"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "A mind map connects ideas visually.",
+        "points": 10,
+        "id": "q1"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The teacher says that sharing passwords is forbidden. Students ______ share their passwords.",
+        "options": [
+          {
+            "id": "A",
+            "text": "mustn’t"
+          },
+          {
+            "id": "B",
+            "text": "should"
+          },
+          {
+            "id": "C",
+            "text": "might"
+          },
+          {
+            "id": "D",
+            "text": "can"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Mustn’t expresses prohibition.",
+        "points": 10,
+        "id": "q2"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "After writing her project, Eda sends the file to the online class folder. What does she do?",
+        "options": [
+          {
+            "id": "A",
+            "text": "She uploads it."
+          },
+          {
+            "id": "B",
+            "text": "She deletes it."
+          },
+          {
+            "id": "C",
+            "text": "She switches it off."
+          },
+          {
+            "id": "D",
+            "text": "She logs out of it."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Uploading sends a file to an online location.",
+        "points": 10,
+        "id": "q3"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The students decided last week to make a video. They ______ make it tomorrow.",
+        "options": [
+          {
+            "id": "A",
+            "text": "are going to"
+          },
+          {
+            "id": "B",
+            "text": "should to"
+          },
+          {
+            "id": "C",
+            "text": "might to"
+          },
+          {
+            "id": "D",
+            "text": "will to"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Be going to expresses a prior plan.",
+        "points": 10,
+        "id": "q4"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "Your friend finds it difficult to remember new words and asks for advice. What can you say?",
+        "options": [
+          {
+            "id": "A",
+            "text": "You should use repetition."
+          },
+          {
+            "id": "B",
+            "text": "You mustn’t practise."
+          },
+          {
+            "id": "C",
+            "text": "You might to use repetition."
+          },
+          {
+            "id": "D",
+            "text": "You should using repetition."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Should followed by the base verb gives advice.",
+        "points": 10,
+        "id": "q5"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "Bora checks his work after the project and thinks about how to improve. What is he doing?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Self-assessment"
+          },
+          {
+            "id": "B",
+            "text": "Role-play"
+          },
+          {
+            "id": "C",
+            "text": "Typing"
+          },
+          {
+            "id": "D",
+            "text": "Logging in"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Self-assessment means evaluating your own progress.",
+        "points": 10,
+        "id": "q6"
+      },
+      {
+        "type": "multiple_choice",
+        "question": "The teacher asks whose laptop is on the desk. It belongs to me. What can I say?",
+        "options": [
+          {
+            "id": "A",
+            "text": "It is mine."
+          },
+          {
+            "id": "B",
+            "text": "It is my."
+          },
+          {
+            "id": "C",
+            "text": "It is myself."
+          },
+          {
+            "id": "D",
+            "text": "It is me laptop."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation": "Mine is a possessive pronoun.",
+        "points": 10,
+        "id": "q7"
+      },
+      {
+        "id": "q8",
+        "type": "true_false",
+        "context": "Our class is preparing a science project. First, we brainstorm ideas in groups. Then, Ece makes a mind map and Ali takes notes. Next week, they are going to record a video. The teacher says they must check their work before they upload it.",
+        "question": "Ece makes a mind map for the project.",
+        "correct_answer": true,
+        "explanation": "The text says Ece makes a mind map.",
+        "points": 10
+      },
+      {
+        "id": "q9",
+        "type": "true_false",
+        "context": "Our class is preparing a science project. First, we brainstorm ideas in groups. Then, Ece makes a mind map and Ali takes notes. Next week, they are going to record a video. The teacher says they must check their work before they upload it.",
+        "question": "The students are going to record a video next week.",
+        "correct_answer": true,
+        "explanation": "The video is planned for next week.",
+        "points": 10
+      },
+      {
+        "id": "q10",
+        "type": "multiple_choice",
+        "context": "Our class is preparing a science project. First, we brainstorm ideas in groups. Then, Ece makes a mind map and Ali takes notes. Next week, they are going to record a video. The teacher says they must check their work before they upload it.",
+        "question": "What must the students do before uploading their work?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Delete the class folder."
+          },
+          {
+            "id": "B",
+            "text": "Check their work."
+          },
+          {
+            "id": "C",
+            "text": "Switch off the computer."
+          },
+          {
+            "id": "D",
+            "text": "Print a science book."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation": "The teacher tells them to check their work before uploading it.",
+        "points": 10
+      }
+    ]
+  }
+}
